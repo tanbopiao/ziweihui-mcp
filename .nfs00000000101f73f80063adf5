@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ziweihui-mcp"
+version = "0.1.0"
+description = "Ziweihui MCP server: memory digest/search with hard secret-screening gates, ledger snapshot, spec lint, and one-time privilege-token verify/audit over stdio."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "tanbopiao" }]
+keywords = ["mcp", "model-context-protocol", "memory", "secret-screening", "audit"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "mcp>=1.0,<2",
+]
+
+[project.urls]
+Homepage = "https://github.com/tanbopiao/ziweihui-mcp"
+Repository = "https://github.com/tanbopiao/ziweihui-mcp"
+Issues = "https://github.com/tanbopiao/ziweihui-mcp/issues"
+
+[project.scripts]
+ziweihui-mcp = "ziweihui_mcp.__main__:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]

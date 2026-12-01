@@ -1,0 +1,60 @@
+Metadata-Version: 2.4
+Name: ziweihui-mcp
+Version: 0.1.0
+Summary: Ziweihui MCP server: memory digest/search with hard secret-screening gates, ledger snapshot, spec lint, and one-time privilege-token verify/audit over stdio.
+Author: tanbopiao
+License: MIT
+Project-URL: Homepage, https://github.com/tanbopiao/ziweihui-mcp
+Project-URL: Repository, https://github.com/tanbopiao/ziweihui-mcp
+Project-URL: Issues, https://github.com/tanbopiao/ziweihui-mcp/issues
+Keywords: mcp,model-context-protocol,memory,secret-screening,audit
+Classifier: Development Status :: 4 - Beta
+Classifier: Intended Audience :: Developers
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Topic :: Software Development :: Libraries :: Python Modules
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: mcp<2,>=1.0
+Dynamic: license-file
+
+# ziweihui-mcp
+
+Ziweihui MCP server: memory tools with hard secret-screening gates, plus one-time privilege tokens (verify-and-burn) with a fingerprint-only audit ledger.
+
+## Tools (6, all read-only surfaces)
+
+| Tool | Description |
+|------|-------------|
+| `ops_memory_digest` | Session digest: one-line conclusion + up to 5 points; suspected secret/sensitive lines are hard-filtered. |
+| `ops_memory_search` | Memory search: queries containing suspected secret fragments are rejected outright; sensitive hit lines never enter results. |
+| `ops_ledger_snapshot` | Ledger snapshot: total count, per-type counts, latest entry. |
+| `ops_spec_lint` | Spec lint: checks seven required sections (name/input/output/preconditions/side-effect boundary/risk level/gate). |
+| `ziweihui_verify` | Verify a one-time privilege token: verify-and-burn, one token one use. |
+| `ziweihui_audit` | Audit ledger: full history, fingerprints only — no plaintext token values. |
+
+Privilege **granting is deliberately not exposed** over MCP: the escalation path never hangs on the tool bus.
+
+## Run
+
+```bash
+pip install ziweihui-mcp
+ziweihui-mcp          # stdio transport
+```
+
+Any MCP client can connect over stdio. No credentials, no persistent storage, no network calls.
+
+## Design notes
+
+- **Hard gates, both directions**: queries that look like secrets are rejected; results that look like secrets are filtered out. The gate list covers common markers (`key`, `token`, `secret`, `password`, `bearer`, `sk-`, `passwd`, `credential`).
+- **Verify-and-burn tokens**: a granted token works exactly once; reuse is rejected. The audit ledger records only SHA-256 fingerprints, never plaintext values.
+- **In-memory state**: everything lives in the session; nothing touches disk.
+
+## License
+
+MIT
