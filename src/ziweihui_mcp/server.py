@@ -4,29 +4,14 @@
 # 运行：ziweihui-mcp（stdio 传输）
 
 import json
-import os
 
 from mcp.server.fastmcp import FastMCP
 
+from ziweihui_mcp.operators.ops_ledger_snapshot import snapshot as _snapshot_mod
+from ziweihui_mcp.operators.ops_memory_digest import digest as _digest_mod
+from ziweihui_mcp.operators.ops_memory_search import search as _search_mod
+from ziweihui_mcp.operators.ops_spec_lint import lint as _lint_mod
 from ziweihui_mcp.ziweihui import Ziweihui
-
-
-def _load_operator(op_name: str, file_name: str):
-    """按目录名加载算子：operators/ops.<域>.<名>/<名>.py，取 run(inputs) 接口。"""
-    import importlib.util
-
-    root = os.path.dirname(os.path.abspath(__file__))
-    path = os.path.join(root, "operators", op_name, file_name)
-    spec = importlib.util.spec_from_file_location(f"ziweihui_ops.{op_name}", path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod.run
-
-
-_digest_mod = type("M", (), {"run": _load_operator("ops.memory.digest", "digest.py")})
-_search_mod = type("M", (), {"run": _load_operator("ops.memory.search", "search.py")})
-_snapshot_mod = type("M", (), {"run": _load_operator("ops.ledger.snapshot", "snapshot.py")})
-_lint_mod = type("M", (), {"run": _load_operator("ops.spec.lint", "lint.py")})
 
 mcp = FastMCP("ziweihui")
 

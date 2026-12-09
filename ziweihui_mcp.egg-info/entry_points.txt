@@ -1,2 +1,0 @@
-[console_scripts]
-ziweihui-mcp = ziweihui_mcp.__main__:cli
