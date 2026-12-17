@@ -3,6 +3,20 @@
 > 保存网络锚点：[github.com/tanbopiao](https://github.com/tanbopiao)（网络枢纽）· [huodouai.com](https://huodouai.com)（维护者站点）· 对齐收编网络装修标准
 Ziweihui MCP server: memory tools with hard secret-screening gates, plus one-time privilege tokens (verify-and-burn) with a fingerprint-only audit ledger.
 
+
+## Agent 一键接入
+
+给智能体/Agent 用的最短路径：
+
+```bash
+# 1. 安装
+pip install ziweihui-mcp
+
+# 3. 验证（从源码克隆本仓后）
+# 见 README 快速开始
+```
+
+完整自装手册（环境确认 → 安装 → 接入方式 → 验证 → 常见问题）见 **[docs/agent-setup.md](docs/agent-setup.md)**。
 ## Tools (6, all read-only surfaces)
 
 | Tool | Description |
